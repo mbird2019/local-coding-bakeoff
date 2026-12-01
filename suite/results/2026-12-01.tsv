@@ -1,0 +1,283 @@
+model	setting	prompt	category	status	pass	think_tok	answer_tok	secs	tok_per_s	budget_hit	why
+swift15-mtp	off	r1-kvstore	reasoning	done	0	0	1322	76.3	17.3	0	rubric 3/6 111000 Wrong partition scenario (zone A isolated), split-brain claim wrong, 933 words.
+swift15-mtp	off	r2-scaling	reasoning	done	1	0	870	41.6	20.9	0	rubric 6/6 111111 All points met.
+swift15-mtp	off	r3-abtest	reasoning	done	1	0	867	45.5	19.1	0	rubric 5/6 111110 Asserts B 'statistically better' with no sample/significance caution.
+swift15-mtp	off	c1-ratelimit	coding	done	0	0	1812	90.4	20.0	0	hidden tests failed (failures=2) of 12
+swift15-mtp	off	c2-toplayers	coding	done	1	0	1241	60.4	20.5	0	all 13 hidden tests passed
+swift15-mtp	off	c3-calc	coding	done	0	0	1411	63.7	22.2	0	hidden tests failed (failures=2) of 11
+swift15-mtp	off	p1-benches	logic	done	1	0	3495	152.2	23.0	0	matches the unique solution
+swift15-mtp	off	p2-knights	logic	done	1	0	1870	81.5	23.0	0	matches the unique solution
+swift15-mtp	off	p3-grid	logic	done	1	0	13352	578.7	23.1	0	matches the unique solution
+swift15-mtp	off	m1-strings	math	done	1	0	7367	315.0	23.4	0	correct
+swift15-mtp	off	m2-frog	math	done	1	0	7091	310.6	22.8	0	correct
+swift15-mtp	off	m3-marbles	math	done	1	0	1604	70.4	22.8	0	correct
+swift15-mtp	off	s1-escapement	svg	done	1	0	4510	198.2	22.8	0	valid SVG, renders (336 colour bins)
+swift15-mtp	off	s2-drivetrain	svg	done	1	0	3336	142.8	23.4	0	valid SVG, renders (46 colour bins)
+swift15-mtp	off	s3-lighthouse	svg	done	1	0	2440	110.3	22.1	0	valid SVG, renders (213 colour bins)
+swift15-mtp	off	n1-photorename	planner	done	0	0	2471	117.2	21.1	0	rubric 4/6 111100 mtime read inline, no stand-in; undo checks and renames line by line so it can half-undo before refusing.
+swift15-mtp	off	n2-weatherlog	planner	done	0	0	2212	115.2	19.2	0	rubric 1/6 010000 Step 15 lacks Done when; error row is 'timestamp,,error' (wrong columns); step 10 Done when not tests; no clock stand-in.
+swift15-mtp	off	n3-linkcheck	planner	done	1	0	2239	114.1	19.6	0	rubric 5/6 011111 Step 16 has no Done when line; step 13 rambling but otherwise sound.
+swift15-mtp	low	r1-kvstore	reasoning	done	0	1974	763	136.8	20.0	0	rubric 4/6 011110 Never states premise fails; wrongly says clients' async retry can't reach A/B; dubious inherited-L0 claim.
+swift15-mtp	low	r2-scaling	reasoning	done	1	533	607	49.0	23.3	0	rubric 5/6 111110 Arithmetic slip: says 71-(24)/2 is about 58 (it is 59); muddled lead critique.
+swift15-mtp	low	r3-abtest	reasoning	done	1	559	613	52.8	22.2	0	rubric 5/6 111110 Claims desktop 4-5x phone for both variants (B is 1.67x); no sample caution.
+swift15-mtp	low	c1-ratelimit	coding	done	1	8200	654	378.2	23.4	1	all 12 hidden tests passed
+swift15-mtp	low	c2-toplayers	coding	done	1	5541	775	262.3	24.1	0	all 13 hidden tests passed
+swift15-mtp	low	c3-calc	coding	done	0	5117	764	233.7	25.2	0	hidden tests failed (errors=2) of 11
+swift15-mtp	low	p1-benches	logic	done	1	3907	679	177.0	25.9	0	matches the unique solution
+swift15-mtp	low	p2-knights	logic	done	1	1503	755	91.3	24.7	0	matches the unique solution
+swift15-mtp	low	p3-grid	logic	done	0	8201	990	357.3	25.7	1	differs from the unique solution
+swift15-mtp	low	m1-strings	math	done	1	8201	474	339.1	25.6	1	correct
+swift15-mtp	low	m2-frog	math	done	1	6854	888	296.2	26.1	0	correct
+swift15-mtp	low	m3-marbles	math	done	1	869	586	56.5	25.7	0	correct
+swift15-mtp	low	s1-escapement	svg	done	1	563	5338	229.8	25.7	0	valid SVG, renders (156 colour bins)
+swift15-mtp	low	s2-drivetrain	svg	done	1	1916	4686	252.3	26.2	0	valid SVG, renders (71 colour bins)
+swift15-mtp	low	s3-lighthouse	svg	done	1	2529	2545	201.0	25.2	0	valid SVG, renders (189 colour bins)
+swift15-mtp	low	n1-photorename	planner	done	1	2000	3360	234.8	22.8	0	rubric 5/6 111101 get_file_mtime is isolated but tests use no stand-in; they only check the return type.
+swift15-mtp	low	n2-weatherlog	planner	done	1	3470	3273	292.7	23.0	0	rubric 5/6 011111 Final step Done when has no backticked command; otherwise clean, injected clock/sensor/sleep, full coverage.
+swift15-mtp	low	n3-linkcheck	planner	done	1	2529	3432	252.3	23.6	0	rubric 5/6 111110 No linkcheck/__main__.py is ever created, so python -m linkcheck and the final Done when fail.
+swift15-mtp	medium	r1-kvstore	reasoning	done	0	6020	953	339.1	20.6	0	rubric 4/6 011110 Muddled 'quorum trap' framing; 634 words; speculative stepdown claims.
+swift15-mtp	medium	r2-scaling	reasoning	done	1	688	673	59.2	23.0	0	rubric 6/6 111111 All points met.
+swift15-mtp	medium	r3-abtest	reasoning	done	1	786	683	66.7	22.0	0	rubric 6/6 111111 
+swift15-mtp	medium	c1-ratelimit	coding	done	1	8201	832	386.6	23.4	1	all 12 hidden tests passed
+swift15-mtp	medium	c2-toplayers	coding	done	1	5844	685	272.6	23.9	0	all 13 hidden tests passed
+swift15-mtp	medium	c3-calc	coding	done	1	6223	1085	296.0	24.7	0	all 11 hidden tests passed
+swift15-mtp	medium	p1-benches	logic	done	1	2735	721	135.2	25.6	0	matches the unique solution
+swift15-mtp	medium	p2-knights	logic	done	1	1278	727	80.0	25.1	0	matches the unique solution
+swift15-mtp	medium	p3-grid	logic	done	1	8201	307	370.8	22.9	1	matches the unique solution
+swift15-mtp	medium	m1-strings	math	done	1	8201	525	405.2	21.5	1	correct
+swift15-mtp	medium	m2-frog	math	done	1	8201	929	359.0	25.4	1	correct
+swift15-mtp	medium	m3-marbles	math	done	1	1025	646	66.5	25.1	0	correct
+swift15-mtp	medium	s1-escapement	svg	done	1	980	3889	206.7	23.6	0	valid SVG, renders (238 colour bins)
+swift15-mtp	medium	s2-drivetrain	svg	done	1	1960	4050	244.2	24.6	0	valid SVG, renders (115 colour bins)
+swift15-mtp	medium	s3-lighthouse	svg	done	1	681	2100	120.0	23.2	0	valid SVG, renders (181 colour bins)
+swift15-mtp	medium	n1-photorename	planner	done	1	2283	5035	319.8	22.9	0	rubric 6/6 111111 Step 8 test text rambles but ends usable; otherwise solid with get_file_mtime stand-in.
+swift15-mtp	medium	n2-weatherlog	planner	done	1	2331	3924	276.1	22.7	0	rubric 5/6 110111 Step 10 uses RealSensor from later step 12 (name mismatch); step 6 contradictory about clock.sleep.
+swift15-mtp	medium	n3-linkcheck	planner	done	1	1557	3859	234.5	23.1	0	rubric 5/6 111011 Step 4 adds HttpxClient and fetch_smart with no tests; Done when is only --collect-only.
+thinkcap38	off	r1-kvstore	reasoning	done	0	0	1040	63.0	16.5	0	rubric 3/6 111000 Wrong claim A+C cannot elect; generic trade-offs; 728 words.
+thinkcap38	off	r2-scaling	reasoning	done	1	0	877	41.6	21.1	0	rubric 6/6 111111 All points met.
+thinkcap38	off	r3-abtest	reasoning	done	1	0	880	45.1	19.5	0	rubric 5/6 111110 No small-sample or significance caution.
+thinkcap38	off	c1-ratelimit	coding	done	0	0	1942	100.2	19.4	0	hidden tests failed (failures=3) of 12
+thinkcap38	off	c2-toplayers	coding	done	1	0	1667	81.8	20.4	0	all 13 hidden tests passed
+thinkcap38	off	c3-calc	coding	done	0	0	4418	215.7	20.5	0	no fenced python block
+thinkcap38	off	p1-benches	logic	done	1	0	4739	206.5	23.0	0	matches the unique solution
+thinkcap38	off	p2-knights	logic	done	1	0	1753	77.7	22.6	0	matches the unique solution
+thinkcap38	off	p3-grid	logic	done	0	0	13959	623.8	22.4	0	differs from the unique solution
+thinkcap38	off	m1-strings	math	done	0	0	6704	293.8	22.8	0	wrong number (249)
+thinkcap38	off	m2-frog	math	done	1	0	5811	253.3	22.9	0	correct
+thinkcap38	off	m3-marbles	math	done	1	0	1953	87.0	22.5	0	correct
+thinkcap38	off	s1-escapement	svg	done	1	0	4174	187.6	22.2	0	valid SVG, renders (342 colour bins)
+thinkcap38	off	s2-drivetrain	svg	done	1	0	3591	152.9	23.5	0	valid SVG, renders (41 colour bins)
+thinkcap38	off	s3-lighthouse	svg	done	1	0	2275	105.0	21.7	0	valid SVG, renders (198 colour bins)
+thinkcap38	off	n1-photorename	planner	done	0	0	2183	108.0	20.2	0	rubric 3/6 110001 Step 3 changes get_exif_datetime and breaks Step 2; many steps give no test detail; last Done when is true; no clock stand-in.
+thinkcap38	off	n2-weatherlog	planner	done	0	0	2267	119.7	18.9	0	rubric 2/6 010001 Step 15 lacks Done when; step 6 uses --collect-only; churn in create_app; no clock injection for 24h or download.
+thinkcap38	off	n3-linkcheck	planner	done	0	0	1741	88.2	19.7	0	rubric 2/6 010001 Step 13 lacks Files/Do/Done when; step 3 collect-only check meaningless; real client tested before any server; no injection in main.
+thinkcap38	low	r1-kvstore	reasoning	done	0	2345	886	170.1	19.0	0	rubric 4/6 111100 Trade-offs mostly generic to partition; 637 words.
+thinkcap38	low	r2-scaling	reasoning	done	1	1067	613	75.0	22.4	0	rubric 6/6 111111 All points met.
+thinkcap38	low	r3-abtest	reasoning	done	1	661	607	60.0	21.1	0	rubric 5/6 111110 No small-sample or significance caution; phased rollout.
+thinkcap38	low	c1-ratelimit	coding	done	1	8201	1787	439.3	22.7	1	all 12 hidden tests passed
+thinkcap38	low	c2-toplayers	coding	done	1	5462	558	255.8	23.5	0	all 13 hidden tests passed
+thinkcap38	low	c3-calc	coding	done	1	4085	1094	210.9	24.6	0	all 11 hidden tests passed
+thinkcap38	low	p1-benches	logic	done	1	2404	691	121.7	25.4	0	matches the unique solution
+thinkcap38	low	p2-knights	logic	done	1	1397	709	84.5	24.9	0	matches the unique solution
+thinkcap38	low	p3-grid	logic	done	0	8201	1236	372.9	25.3	1	differs from the unique solution
+thinkcap38	low	m1-strings	math	done	1	8201	578	340.7	25.8	1	correct
+thinkcap38	low	m2-frog	math	done	1	5804	821	260.6	25.4	0	correct
+thinkcap38	low	m3-marbles	math	done	1	1014	559	61.0	25.8	0	correct
+thinkcap38	low	s1-escapement	svg	done	1	374	6751	282.8	25.2	0	valid SVG, renders (213 colour bins)
+thinkcap38	low	s2-drivetrain	svg	done	1	4252	4348	338.4	25.4	0	valid SVG, renders (66 colour bins)
+thinkcap38	low	s3-lighthouse	svg	done	1	2925	2516	217.7	25.0	0	valid SVG, renders (184 colour bins)
+thinkcap38	low	n1-photorename	planner	done	1	2214	3391	243.7	23.0	0	rubric 5/6 111110 Undo renames line by line and raises mid-way, so partial undo before refusing.
+thinkcap38	low	n2-weatherlog	planner	done	0	2717	2722	247.9	21.9	0	rubric 3/6 010011 Last Done when not backticked; step 9 imports later real_sensor; steps 10 and 11 have no tests, Done when not pytest.
+thinkcap38	low	n3-linkcheck	planner	done	1	1377	2925	192.7	22.3	0	rubric 6/6 111111 Complete; FakeClient stand-in used throughout.
+thinkcap38	medium	r1-kvstore	reasoning	done	0	3811	762	229.6	19.9	0	rubric 4/6 011110 Premise not questioned; wrong claims about C accumulating uncommitted entries and C leader committing.
+thinkcap38	medium	r2-scaling	reasoning	done	1	534	694	53.0	23.2	0	rubric 6/6 111111 All points met.
+thinkcap38	medium	r3-abtest	reasoning	done	1	839	644	69.5	21.3	0	rubric 5/6 111110 Says B ahead by 'roughly 12' points; actual 12.8 (13).
+thinkcap38	medium	c1-ratelimit	coding	done	0	8201	877	408.4	22.2	1	tests timed out
+thinkcap38	medium	c2-toplayers	coding	done	1	3272	780	171.4	23.6	0	all 13 hidden tests passed
+thinkcap38	medium	c3-calc	coding	done	1	5190	1072	262.4	23.9	0	all 11 hidden tests passed
+thinkcap38	medium	p1-benches	logic	done	1	3382	603	157.0	25.4	0	matches the unique solution
+thinkcap38	medium	p2-knights	logic	done	1	1500	699	90.8	24.2	0	matches the unique solution
+thinkcap38	medium	p3-grid	logic	done	0	8201	906	358.2	25.4	1	differs from the unique solution
+thinkcap38	medium	m1-strings	math	done	1	8201	621	334.6	26.4	1	correct
+thinkcap38	medium	m2-frog	math	done	1	8200	832	355.1	25.4	1	correct
+thinkcap38	medium	m3-marbles	math	done	1	916	591	59.1	25.5	0	correct
+thinkcap38	medium	s1-escapement	svg	done	1	779	4574	223.4	24.0	0	valid SVG, renders (201 colour bins)
+thinkcap38	medium	s2-drivetrain	svg	done	1	2587	2921	241.9	22.8	0	valid SVG, renders (126 colour bins)
+thinkcap38	medium	s3-lighthouse	svg	done	1	123	2462	107.3	24.1	0	valid SVG, renders (214 colour bins)
+thinkcap38	medium	n1-photorename	planner	done	1	3291	2719	259.5	23.2	0	rubric 5/6 111101 mtime read inline in get_photo_datetime; tests compare to real mtime, no stand-in.
+thinkcap38	medium	n2-weatherlog	planner	done	0	1808	3468	238.0	22.2	0	rubric 2/6 010100 Last Done when not backticked; naive/aware clock contradiction; chart never on page; no download link on page.
+thinkcap38	medium	n3-linkcheck	planner	done	1	2141	3073	229.0	22.8	0	rubric 6/6 111111 Complete and consistent.
+qwen38	off	r1-kvstore	reasoning	done	0	0	1209	71.8	16.8	0	rubric 3/6 111000 Generic failure modes, invented RocksDB options, 816 words.
+qwen38	off	r2-scaling	reasoning	done	1	0	912	42.6	21.4	0	rubric 6/6 111111 All points met.
+qwen38	off	r3-abtest	reasoning	done	1	0	870	43.4	20.1	0	rubric 6/6 111111 
+qwen38	off	c1-ratelimit	coding	done	0	0	1409	67.3	20.9	0	hidden tests failed (failures=9) of 12
+qwen38	off	c2-toplayers	coding	done	0	0	1896	88.1	21.5	0	hidden tests failed (failures=3) of 13
+qwen38	off	c3-calc	coding	done	0	0	1110	49.2	22.6	0	hidden tests failed (failures=3) of 11
+qwen38	off	p1-benches	logic	done	1	0	5416	231.1	23.4	0	matches the unique solution
+qwen38	off	p2-knights	logic	done	1	0	1903	82.1	23.2	0	matches the unique solution
+qwen38	off	p3-grid	logic	done	0	0	11509	490.6	23.5	0	differs from the unique solution
+qwen38	off	m1-strings	math	done	1	0	8577	359.1	23.9	0	correct
+qwen38	off	m2-frog	math	done	1	0	5181	225.8	22.9	0	correct
+qwen38	off	m3-marbles	math	done	1	0	1628	71.0	22.9	0	correct
+qwen38	off	s1-escapement	svg	done	1	0	4876	217.0	22.5	0	valid SVG, renders (239 colour bins)
+qwen38	off	s2-drivetrain	svg	done	1	0	4852	198.7	24.4	0	valid SVG, renders (55 colour bins)
+qwen38	off	s3-lighthouse	svg	done	1	0	2333	107.8	21.6	0	valid SVG, renders (219 colour bins)
+qwen38	off	n1-photorename	planner	done	0	0	2238	110.1	20.3	0	rubric 2/6 010100 Step 18 Done when is not a command; no step builds __main__.py; invented empty-folder and no-log steps; rambling Step 4; no clock piece.
+qwen38	off	n2-weatherlog	planner	done	0	0	1689	86.6	19.5	0	rubric 2/6 010100 Last Done when not backticked; rambling steps 5 and 9; no clock injection; invented setup.sh.
+qwen38	off	n3-linkcheck	planner	done	1	0	3916	194.4	20.1	0	rubric 5/6 110111 Steps 4, 6, 12 contain unresolved self-debate and design doubt; step 6 bundles several behaviours; step 15 vague.
+qwen38	low	r1-kvstore	reasoning	done	0	7090	819	377.8	20.9	0	rubric 3/6 011100 Premise not questioned; wrong majority and election-timeout claims; invented option.
+qwen38	low	r2-scaling	reasoning	done	1	602	587	48.8	24.4	0	rubric 6/6 111111 All points met.
+qwen38	low	r3-abtest	reasoning	done	1	584	697	57.2	22.4	0	rubric 5/6 111110 Wrong claim desktop converts 3-4x phone (pooled 1.6x); calc error.
+qwen38	low	c1-ratelimit	coding	done	1	8201	865	380.7	23.8	1	all 12 hidden tests passed
+qwen38	low	c2-toplayers	coding	done	1	5114	537	226.7	24.9	0	all 13 hidden tests passed
+qwen38	low	c3-calc	coding	done	1	7010	1030	317.2	25.3	0	all 11 hidden tests passed
+qwen38	low	p1-benches	logic	done	1	2402	583	112.1	26.6	0	matches the unique solution
+qwen38	low	p2-knights	logic	done	1	1469	587	79.7	25.8	0	matches the unique solution
+qwen38	low	p3-grid	logic	done	1	8201	684	331.7	26.8	1	matches the unique solution
+qwen38	low	m1-strings	math	done	1	7059	805	285.8	27.5	0	correct
+qwen38	low	m2-frog	math	done	1	6849	1034	295.7	26.7	0	correct
+qwen38	low	m3-marbles	math	done	1	832	607	54.3	26.5	0	correct
+qwen38	low	s1-escapement	svg	done	1	544	6242	256.1	26.5	0	valid SVG, renders (211 colour bins)
+qwen38	low	s2-drivetrain	svg	done	1	6988	3949	427.9	25.6	0	valid SVG, renders (114 colour bins)
+qwen38	low	s3-lighthouse	svg	done	1	614	2434	119.7	25.5	0	valid SVG, renders (173 colour bins)
+qwen38	low	n1-photorename	planner	done	1	2075	3526	236.1	23.7	0	rubric 6/6 111111 DateSource class with FakeDateSource in plan tests; checklist copied without numbers.
+qwen38	low	n2-weatherlog	planner	done	0	3903	3507	323.7	22.9	0	rubric 3/6 010101 Step 13 lacks Files/Do/Done when; step 11 rambles and contradicts; web and loop use real now.
+qwen38	low	n3-linkcheck	planner	done	0	4219	4515	369.6	23.6	0	rubric 4/6 011011 Step 12 lacks Files and Do; step 10 CLI Done when only --help, not its tests; concurrency test skipped.
+qwen38	medium	r1-kvstore	reasoning	done	0	4170	990	260.4	19.8	0	rubric 4/6 011110 Explains around premise; 659 words.
+qwen38	medium	r2-scaling	reasoning	done	1	561	622	49.8	23.8	0	rubric 6/6 111111 All points met.
+qwen38	medium	r3-abtest	reasoning	done	1	738	657	61.1	22.8	0	rubric 5/6 111110 No small-sample or significance caution.
+qwen38	medium	c1-ratelimit	coding	done	1	8201	869	391.4	23.2	1	all 12 hidden tests passed
+qwen38	medium	c2-toplayers	coding	done	1	7729	592	341.9	24.3	0	all 13 hidden tests passed
+qwen38	medium	c3-calc	coding	done	1	8201	995	368.4	25.0	1	all 11 hidden tests passed
+qwen38	medium	p1-benches	logic	done	1	3363	762	153.9	26.8	0	matches the unique solution
+qwen38	medium	p2-knights	logic	done	1	1446	826	86.8	26.2	0	matches the unique solution
+qwen38	medium	p3-grid	logic	done	1	8201	825	343.6	26.3	1	matches the unique solution
+qwen38	medium	m1-strings	math	done	1	8201	773	329.1	27.3	1	correct
+qwen38	medium	m2-frog	math	done	1	7147	844	302.6	26.4	0	correct
+qwen38	medium	m3-marbles	math	done	1	949	346	55.0	23.5	0	correct
+qwen38	medium	s1-escapement	svg	done	1	6045	3653	435.0	22.3	0	valid SVG, renders (245 colour bins)
+qwen38	medium	s2-drivetrain	svg	done	1	6649	2444	406.0	22.4	0	valid SVG, renders (62 colour bins)
+qwen38	medium	s3-lighthouse	svg	done	1	1047	2380	140.7	24.4	0	valid SVG, renders (221 colour bins)
+qwen38	medium	n1-photorename	planner	done	1	2419	3293	241.4	23.7	0	rubric 6/6 111111 Step 6 has a muddled leftover signature but is usable; mtime_fn injection used in tests.
+qwen38	medium	n2-weatherlog	planner	done	0	4121	4063	357.4	22.9	0	rubric 4/6 010111 Last Done when not backticked; step 11 imports dht from step 13; step 6 asserts clock advances with a no-op sleep.
+qwen38	medium	n3-linkcheck	planner	done	0	2016	3169	222.2	23.3	0	rubric 4/6 010111 Step 1 Done when is two commands plus prose; step 12 lacks Files; step 4 oversized and duplicated by step 5.
+qwenpi	off	r1-kvstore	reasoning	done	0	0	902	55.7	16.2	0	rubric 3/6 111000 Generic trade-offs, split-brain claim wrong, over 550 words (623), misreads partition.
+qwenpi	off	r2-scaling	reasoning	done	1	0	778	36.4	21.4	0	rubric 6/6 111111 All points met.
+qwenpi	off	r3-abtest	reasoning	done	0	0	735	40.3	18.2	0	rubric 4/6 111100 No single standardised number computed; rolls out B, no caution.
+qwenpi	off	c1-ratelimit	coding	done	0	0	1438	72.9	19.7	0	hidden tests failed (failures=2) of 12
+qwenpi	off	c2-toplayers	coding	done	0	0	1151	58.8	19.6	0	hidden tests failed (failures=2) of 13
+qwenpi	off	c3-calc	coding	done	1	0	1336	64.7	20.7	0	all 11 hidden tests passed
+qwenpi	off	p1-benches	logic	done	1	0	4250	196.8	21.6	0	matches the unique solution
+qwenpi	off	p2-knights	logic	done	1	0	2855	135.9	21.0	0	matches the unique solution
+qwenpi	off	p3-grid	logic	len	0	0	14000	637.3	22.0	0	hit max_tokens; no FINAL: line
+qwenpi	off	m1-strings	math	done	1	0	7103	309.6	22.9	0	correct
+qwenpi	off	m2-frog	math	done	1	0	4405	196.4	22.4	0	correct
+qwenpi	off	m3-marbles	math	done	1	0	1882	85.9	21.9	0	correct
+qwenpi	off	s1-escapement	svg	done	1	0	3981	189.7	21.0	0	valid SVG, renders (249 colour bins)
+qwenpi	off	s2-drivetrain	svg	done	1	0	4860	208.8	23.3	0	valid SVG, renders (51 colour bins)
+qwenpi	off	s3-lighthouse	svg	done	1	0	2403	114.1	21.1	0	valid SVG, renders (197 colour bins)
+qwenpi	off	n1-photorename	planner	done	0	0	1683	83.1	20.3	0	rubric 2/6 110000 Tests not described in nearly all steps; Step 12 calls resolve_duplicates on dicts and dry run skips it; final step titled Real Machine Check.
+qwenpi	off	n2-weatherlog	planner	done	0	0	1700	88.7	19.2	0	rubric 2/6 011000 Last Done when not backticked; step 15 ends with '|| true'; no clock stand-in; invented JSON API routes.
+qwenpi	off	n3-linkcheck	planner	done	0	0	1919	98.7	19.4	0	rubric 2/6 010100 Step 14 Done when is prose; step 3 tests need step 4 fixture; run() has no injection; 3-redirect limit and exit 2 for missing file dropped.
+qwenpi	low	r1-kvstore	reasoning	done	1	7055	696	391.3	19.8	0	rubric 5/6 011111 Asserts leader is compacting without saying premise fails alone; otherwise sound, idempotent IDs, leader-in-C case.
+qwenpi	low	r2-scaling	reasoning	done	1	1171	584	80.3	21.9	0	rubric 5/6 111110 Limit/assumption statement vague (no specific overhead, skew or F-composition caveat).
+qwenpi	low	r3-abtest	reasoning	done	1	553	616	55.8	20.9	0	rubric 5/6 111110 No small-sample or significance caution.
+qwenpi	low	c1-ratelimit	coding	done	1	8200	879	424.3	21.4	1	all 12 hidden tests passed
+qwenpi	low	c2-toplayers	coding	done	1	1910	440	104.5	22.5	0	all 13 hidden tests passed
+qwenpi	low	c3-calc	coding	done	1	4161	834	216.3	23.1	0	all 11 hidden tests passed
+qwenpi	low	p1-benches	logic	done	1	2379	667	125.5	24.3	0	matches the unique solution
+qwenpi	low	p2-knights	logic	done	1	1815	783	109.0	23.8	0	matches the unique solution
+qwenpi	low	p3-grid	logic	len	0	8201	5796	579.3	24.2	1	hit max_tokens; differs from the unique solution
+qwenpi	low	m1-strings	math	done	1	8201	674	353.7	25.1	1	correct
+qwenpi	low	m2-frog	math	done	1	8201	626	346.7	25.5	1	correct
+qwenpi	low	m3-marbles	math	done	1	918	539	60.3	24.2	0	correct
+qwenpi	low	s1-escapement	svg	done	1	343	6366	279.6	24.0	0	valid SVG, renders (290 colour bins)
+qwenpi	low	s2-drivetrain	svg	done	1	4369	4615	373.5	24.1	0	valid SVG, renders (55 colour bins)
+qwenpi	low	s3-lighthouse	svg	done	1	1549	1869	145.9	23.4	0	valid SVG, renders (211 colour bins)
+qwenpi	low	n1-photorename	planner	done	1	3982	3148	327.4	21.8	0	rubric 5/6 110111 Step 13 needs the undo branch that only Step 14 adds; Step 8 calls a nonexistent format_new_date.
+qwenpi	low	n2-weatherlog	planner	done	0	5302	2509	358.3	21.8	0	rubric 4/6 010111 Last Done when not backticked; step 10 relies on real_sensor from step 12.
+qwenpi	low	n3-linkcheck	planner	done	1	1394	2824	192.4	21.9	0	rubric 6/6 111111 Complete and well ordered.
+qwenpi	medium	r1-kvstore	reasoning	done	1	3738	719	233.2	19.1	0	rubric 5/6 111011 Storage mitigation's partition failure mode is generic Raft failover, not tied to the mitigation.
+qwenpi	medium	r2-scaling	reasoning	done	1	782	614	63.4	22.0	0	rubric 6/6 111111 All points met.
+qwenpi	medium	r3-abtest	reasoning	done	1	1033	703	83.3	20.8	0	rubric 6/6 111111 
+qwenpi	medium	c1-ratelimit	coding	done	1	8200	805	410.5	21.9	1	all 12 hidden tests passed
+qwenpi	medium	c2-toplayers	coding	done	1	8201	725	395.8	22.6	1	all 13 hidden tests passed
+qwenpi	medium	c3-calc	coding	done	1	3898	796	204.4	23.0	0	all 11 hidden tests passed
+qwenpi	medium	p1-benches	logic	done	1	2528	780	137.1	24.1	0	matches the unique solution
+qwenpi	medium	p2-knights	logic	done	1	1070	733	74.8	24.1	0	matches the unique solution
+qwenpi	medium	p3-grid	logic	done	0	8201	711	364.3	24.5	1	differs from the unique solution
+qwenpi	medium	m1-strings	math	done	1	8201	708	353.3	25.2	1	correct
+qwenpi	medium	m2-frog	math	done	1	8201	790	370.6	24.3	1	correct
+qwenpi	medium	m3-marbles	math	done	1	949	732	69.8	24.1	0	correct
+qwenpi	medium	s1-escapement	svg	done	1	3436	3533	323.8	21.5	0	valid SVG, renders (193 colour bins)
+qwenpi	medium	s2-drivetrain	svg	done	1	1310	2097	150.3	22.7	0	valid SVG, renders (82 colour bins)
+qwenpi	medium	s3-lighthouse	svg	done	1	224	1953	96.8	22.5	0	valid SVG, renders (207 colour bins)
+qwenpi	medium	n1-photorename	planner	done	1	2664	3238	267.9	22.0	0	rubric 6/6 111111 Clock injected via clock param; tests use it; undo checks all files first. Minor unguarded __main__ issue.
+qwenpi	medium	n2-weatherlog	planner	done	0	3621	3383	326.2	21.5	0	rubric 4/6 010111 Last Done when not backticked; step 4 error line format contradicts its own test; Clock bundled into csvlog; redundant step 10.
+qwenpi	medium	n3-linkcheck	planner	done	1	886	1991	134.1	21.5	0	rubric 6/6 111111 Complete; check_all lacks transport injection point but intent clear.
+swift15-oc-lora	off	r1-kvstore	reasoning	done	0	0	935	82.0	11.4	0	rubric 3/6 111000 Vague split-brain trade-offs, wrong partition (A vs B,C), 614 words.
+swift15-oc-lora	off	r2-scaling	reasoning	done	1	0	832	73.7	11.3	0	rubric 6/6 111111 All points met.
+swift15-oc-lora	off	r3-abtest	reasoning	done	1	0	890	78.5	11.3	0	rubric 5/6 111110 Rolls out B outright, no significance or sample caution.
+swift15-oc-lora	off	c1-ratelimit	coding	done	0	0	2961	258.5	11.5	0	no fenced python block
+swift15-oc-lora	off	c2-toplayers	coding	done	1	0	1689	149.8	11.3	0	all 13 hidden tests passed
+swift15-oc-lora	off	c3-calc	coding	done	1	0	1387	123.2	11.3	0	all 11 hidden tests passed
+swift15-oc-lora	off	p1-benches	logic	done	1	0	3337	295.2	11.3	0	matches the unique solution
+swift15-oc-lora	off	p2-knights	logic	done	1	0	1795	158.2	11.3	0	matches the unique solution
+swift15-oc-lora	off	p3-grid	logic	cap	0	0	12961	1200.0	10.8	0	cap: 20 minutes reached
+swift15-oc-lora	off	m1-strings	math	done	1	0	9392	852.3	11.0	0	correct
+swift15-oc-lora	off	m2-frog	math	done	1	0	6772	599.1	11.3	0	correct
+swift15-oc-lora	off	m3-marbles	math	done	1	0	1868	163.7	11.4	0	correct
+swift15-oc-lora	off	s1-escapement	svg	done	1	0	4614	405.5	11.4	0	valid SVG, renders (381 colour bins)
+swift15-oc-lora	off	s2-drivetrain	svg	done	1	0	3821	333.9	11.4	0	valid SVG, renders (47 colour bins)
+swift15-oc-lora	off	s3-lighthouse	svg	done	1	0	1955	170.2	11.5	0	valid SVG, renders (225 colour bins)
+swift15-oc-lora	off	n1-photorename	planner	done	0	0	3196	279.9	11.4	0	rubric 3/6 111000 Rambling contradictory Steps 2 and 10; last Done when is echo; mtime inline; undo renames line by line.
+swift15-oc-lora	off	n2-weatherlog	planner	done	0	0	1868	165.6	11.3	0	rubric 3/6 111000 Failed read writes no error row; fetcher/web use real time; several steps lack tests or Done when runs no tests.
+swift15-oc-lora	off	n3-linkcheck	planner	done	0	0	2038	181.6	11.2	0	rubric 3/6 010101 Step 16 has no Done when; step 3 tests real client before any server exists; run() builds RealHttpClient with no injection.
+swift15-oc-lora	low	r1-kvstore	reasoning	done	1	2256	774	248.6	12.2	0	rubric 6/6 111111 Meets all.
+swift15-oc-lora	low	r2-scaling	reasoning	done	1	590	579	96.8	12.1	0	rubric 6/6 111111 All points met.
+swift15-oc-lora	low	r3-abtest	reasoning	done	1	538	599	94.0	12.1	0	rubric 6/6 111111 
+swift15-oc-lora	low	c1-ratelimit	coding	done	1	8200	725	743.5	12.0	1	all 12 hidden tests passed
+swift15-oc-lora	low	c2-toplayers	coding	done	1	4259	539	395.1	12.1	0	all 13 hidden tests passed
+swift15-oc-lora	low	c3-calc	coding	done	0	3407	900	354.8	12.1	0	hidden tests failed (error) of 0 no output
+swift15-oc-lora	low	p1-benches	logic	done	1	2484	811	271.3	12.1	0	matches the unique solution
+swift15-oc-lora	low	p2-knights	logic	done	1	1334	747	171.4	12.1	0	matches the unique solution
+swift15-oc-lora	low	p3-grid	logic	done	0	8201	1907	843.4	12.0	1	differs from the unique solution
+swift15-oc-lora	low	m1-strings	math	done	1	5559	856	529.5	12.1	0	correct
+swift15-oc-lora	low	m2-frog	math	done	1	3796	764	374.8	12.2	0	correct
+swift15-oc-lora	low	m3-marbles	math	done	1	862	576	118.4	12.1	0	correct
+swift15-oc-lora	low	s1-escapement	svg	done	1	340	5195	455.2	12.2	0	valid SVG, renders (335 colour bins)
+swift15-oc-lora	low	s2-drivetrain	svg	done	1	1512	3776	435.0	12.2	0	valid SVG, renders (85 colour bins)
+swift15-oc-lora	low	s3-lighthouse	svg	done	1	2658	2093	390.5	12.2	0	valid SVG, renders (178 colour bins)
+swift15-oc-lora	low	n1-photorename	planner	done	1	3737	4763	711.0	12.0	0	rubric 6/6 111111 Step 8 collision test text rambles but ends usable; clock.py monkeypatched in tests.
+swift15-oc-lora	low	n2-weatherlog	planner	done	0	1671	3125	397.7	12.1	0	rubric 3/6 010011 Last Done when not backticked; step 9 bundles too much and Done when is not the tests; step 10 untested.
+swift15-oc-lora	low	n3-linkcheck	planner	done	1	3534	2561	507.1	12.0	0	rubric 6/6 111111 Complete; Done when is full pytest -q each step but still can fail.
+swift15-oc-lora	medium	r1-kvstore	reasoning	done	1	4199	813	412.0	12.2	0	rubric 6/6 111111 Meets all; quorum-skipping fallback flagged as trade-off.
+swift15-oc-lora	medium	r2-scaling	reasoning	done	1	806	646	120.0	12.1	0	rubric 6/6 111111 All points met.
+swift15-oc-lora	medium	r3-abtest	reasoning	done	1	760	704	120.3	12.2	0	rubric 5/6 111110 No small-sample or significance mention.
+swift15-oc-lora	medium	c1-ratelimit	coding	done	1	8201	1792	835.3	12.0	1	all 12 hidden tests passed
+swift15-oc-lora	medium	c2-toplayers	coding	done	1	3595	424	331.2	12.1	0	all 13 hidden tests passed
+swift15-oc-lora	medium	c3-calc	coding	done	1	5681	895	544.6	12.1	0	all 11 hidden tests passed
+swift15-oc-lora	medium	p1-benches	logic	done	1	3269	806	336.0	12.1	0	matches the unique solution
+swift15-oc-lora	medium	p2-knights	logic	done	1	1799	668	203.0	12.2	0	matches the unique solution
+swift15-oc-lora	medium	p3-grid	logic	done	1	8201	55	685.7	12.0	1	matches the unique solution
+swift15-oc-lora	medium	m1-strings	math	done	0	8201	294	705.3	12.0	1	wrong number (248)
+swift15-oc-lora	medium	m2-frog	math	done	1	6469	847	606.0	12.1	0	correct
+swift15-oc-lora	medium	m3-marbles	math	done	1	688	211	74.6	12.1	0	correct
+swift15-oc-lora	medium	s1-escapement	svg	done	1	4105	3788	654.0	12.1	0	valid SVG, renders (273 colour bins)
+swift15-oc-lora	medium	s2-drivetrain	svg	done	1	1206	3726	405.8	12.2	0	valid SVG, renders (137 colour bins)
+swift15-oc-lora	medium	s3-lighthouse	svg	done	1	174	2220	196.7	12.2	0	valid SVG, renders (193 colour bins)
+swift15-oc-lora	medium	n1-photorename	planner	done	1	1844	3634	455.2	12.0	0	rubric 6/6 111111 fs.py stand-ins monkeypatched in tests; checklist item 1 lacks its number.
+swift15-oc-lora	medium	n2-weatherlog	planner	done	1	1407	2777	347.5	12.0	0	rubric 5/6 110111 Step 6 main depends on later web and real_sensor modules; step 9 reads only today's file.
+swift15-oc-lora	medium	n3-linkcheck	planner	done	1	1155	3059	349.6	12.1	0	rubric 6/6 111111 Minor: step 8 uses await in a sync main; otherwise complete.
+swift15-mtp	xhigh	p1-benches	logic	done	1	2093	436	108.2	23.4	0	matches the unique solution
+swift15-mtp	xhigh	p2-knights	logic	done	1	1063	433	68.2	21.9	0	matches the unique solution
+swift15-mtp	xhigh	p3-grid	logic	done	1	20009	55	861.2	23.3	1	matches the unique solution
+swift15-mtp	xhigh	m1-strings	math	done	1	13846	604	671.1	21.5	0	correct
+swift15-mtp	xhigh	m2-frog	math	done	1	17898	842	850.9	22.0	0	correct
+swift15-mtp	xhigh	m3-marbles	math	done	1	659	252	42.0	21.7	0	correct
+swift15-oc-lora	xhigh	p1-benches	logic	done	1	2414	372	230.3	12.1	0	matches the unique solution
+swift15-oc-lora	xhigh	p2-knights	logic	done	1	2138	320	202.9	12.1	0	matches the unique solution
+swift15-oc-lora	xhigh	p3-grid	logic	cap	0	14142	0	1200.0	11.8	0	cap: 20 minutes reached
+swift15-oc-lora	xhigh	m1-strings	math	done	1	7666	700	695.7	12.0	0	correct
+swift15-oc-lora	xhigh	m2-frog	math	done	1	4569	692	433.7	12.1	0	correct
+swift15-oc-lora	xhigh	m3-marbles	math	done	1	612	258	72.3	12.0	0	correct
