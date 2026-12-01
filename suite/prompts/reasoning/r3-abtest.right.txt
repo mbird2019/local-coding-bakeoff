@@ -1,0 +1,7 @@
+**1. Rates.** Phone: A 10/100 = 10%, B 270/900 = 30%. Desktop: A 400/900 = 44.4%, B 50/100 = 50%. Overall: A 410/1000 = 41.0%, B 320/1000 = 32.0%.
+
+**2. What is going on.** B wins on phone and on desktop, yet A wins overall. That is Simpson's paradox: the totals mix two groups with very different conversion rates in very different proportions. A's visitors were 90% desktop (a high-converting group), B's were 90% phone (a low-converting group). The pooled comparison therefore compares audiences, not pages, and the product manager's conclusion cannot be trusted.
+
+**3. The set-up.** With real randomisation both variants would see about the same device mix. A 90/10 versus 10/90 split by device means assignment is not random: a bucketing bug, targeting rules, or a rollout that put B on a mobile-first release. I would check the allocation code and the sample-ratio by device first.
+
+**4. Recommendation.** Do not drop B. Compare within device or with the same weights: weighting phone and desktop equally gives A about 27.2% and B 40%; weighted by A's own mix (10% phone, 90% desktop), B would be 0.1*30 + 0.9*50 = 48% versus A's 41%. Caveat: the phone-A and desktop-B cells have only 100 visitors each, so the estimates are noisy (10 and 50 conversions). Fix the allocation and rerun a clean, randomised test before deciding.

@@ -1,0 +1,48 @@
+Install: pyproject.toml with dependencies `httpx`, and dev dependencies `pytest`, `pytest-asyncio`, `ruff`
+Test all: `pytest -q`
+Lint: `ruff check .`
+
+### Step 1: Project skeleton
+Files: pyproject.toml, linkcheck/__init__.py, tests/test_version.py
+Do: Dependency file, package `linkcheck`, `__version__ = "0.1.0"`, one passing test.
+Done when: `pytest -q tests/test_version.py`
+
+### Step 2: Find links
+Files: linkcheck/extract.py, tests/test_extract.py
+Do: `find_links(text) -> dict[str, list[int]]` finds `[text](url)` links and bare http/https URLs, returns each unique URL with the line numbers where it appears.
+Done when: `pytest -q tests/test_extract.py`
+
+### Step 3: Classify a status
+Files: linkcheck/classify.py, tests/test_classify.py
+Do: `classify(status) -> str` returns OK for 200-299, REDIRECT for 301/302/307/308, DEAD for 404/410, ERROR otherwise.
+Done when: `pytest -q tests/test_classify.py`
+
+### Step 4: Test server helper
+Files: tests/server.py, tests/test_server.py
+Do: A throwaway local HTTP server for tests with routes that return chosen statuses, redirects, 405 on HEAD and slow replies.
+Done when: `pytest -q tests/test_server.py`
+
+### Step 5: Check one URL
+Files: linkcheck/check.py, tests/test_check.py
+Do: `async check_url(client, url, follow) -> Result` tries HEAD, falls back to GET on 405 or 501, 10 second timeout, reports the redirect target, follows at most 3 redirects when `follow` is true; timeouts and connection errors give ERROR.
+Done when: `pytest -q tests/test_check.py`
+
+### Step 6: Check all with a limit
+Files: linkcheck/runner.py, tests/test_runner.py
+Do: `async check_all(urls, follow, limit=8)` with a semaphore; a test shows never more than 8 in flight.
+Done when: `pytest -q tests/test_runner.py`
+
+### Step 7: Text and JSON report
+Files: linkcheck/report.py, tests/test_report.py
+Do: `render_text(results)` groups by result with the line numbers; `render_json(results)`; exit code 0 unless DEAD or ERROR exist.
+Done when: `pytest -q tests/test_report.py`
+
+### Step 8: Command line
+Files: linkcheck/cli.py, linkcheck/__main__.py, tests/test_cli.py
+Do: `python -m linkcheck FILE.md [--follow] [--json]`; exit 2 and usage on a bad command line.
+Done when: `pytest -q tests/test_cli.py`
+
+### Step 9: Check on the real machine
+Files: README.md
+Do: Copy the check list: 1. Run it on a README of mine with about 30 links. 2. Add one link to a page that does not exist and check that it is reported DEAD and the exit code is 1. 3. Run with `--json` and open the result in a JSON viewer.
+Done when: `python -m linkcheck --help`

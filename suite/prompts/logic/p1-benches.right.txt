@@ -1,0 +1,3 @@
+After working through the clues I get the arrangement below, and I checked every clue.
+
+FINAL: {"1": ["Lara", "centrifuge", "basalt"], "2": ["Joao", "microscope", "resin"], "3": ["Ines", "autoclave", "lichen"], "4": ["Kenji", "sequencer", "brine"], "5": ["Marek", "spectrometer", "plasma"]}

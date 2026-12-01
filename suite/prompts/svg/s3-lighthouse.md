@@ -1,0 +1,3 @@
+Generate a single, self-contained, valid SVG (`viewBox="0 0 800 600"`) of a small rocky island with a striped lighthouse at dusk: a sky gradient from deep blue at the top to orange at the horizon, a low sun half hidden behind the sea line, a beam of light from the lamp room fanning out across the sky, calm sea with the lighthouse and the sun reflected as broken vertical streaks, and three small sailboats of different sizes at different distances. Use `<defs>` for gradients and reuse a boat shape with `<use>`.
+
+Output only the raw `<svg>...</svg>` code. No markdown fences, no explanation before or after.

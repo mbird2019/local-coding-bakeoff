@@ -1,0 +1,22 @@
+Here is a simple fixed-window limiter:
+
+```python
+import time
+
+class RateLimiter:
+    def __init__(self, limit, window):
+        self.limit, self.window = limit, window
+        self.count = {}
+
+    def __len__(self):
+        return len(self.count)
+
+    def allow(self, client_id, cost=1, now=None):
+        now = time.monotonic() if now is None else now
+        slot = int(now // self.window)
+        used = self.count.get((client_id, slot), 0)
+        if used + cost <= self.limit:
+            self.count[(client_id, slot)] = used + cost
+            return True, 0.0
+        return False, (slot + 1) * self.window - now
+```

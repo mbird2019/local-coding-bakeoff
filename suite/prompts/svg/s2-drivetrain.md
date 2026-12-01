@@ -1,0 +1,3 @@
+Generate a single, self-contained, valid SVG (`viewBox="0 0 800 600"`) of a side view of a bicycle drivetrain: the chainring at the front with 40 teeth, the rear cog with 16 teeth, a taut chain running over the top and a slack return run below, a crank arm with a pedal, and the rear derailleur hanging below the cog. Draw the teeth as a ring of individual shapes. Give it a plain light background, flat but carefully chosen colours, and four callout labels with leader lines (as `<text>` elements): "Chainring 40T", "Cog 16T", "Chain", "Derailleur".
+
+Output only the raw `<svg>...</svg>` code. No markdown fences, no explanation before or after.

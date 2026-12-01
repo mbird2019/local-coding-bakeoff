@@ -1,0 +1,7 @@
+**1.** 95 = F + W/8 and 71 = F + W/16. Subtract: 24 = W/8 - W/16 = W/16, so W = 384 worker-minutes and F = 71 - 24 = 47 minutes.
+
+**2.** T(32) = 47 + 384/32 = 47 + 12 = 59 minutes. T(4) = 47 + 384/4 = 47 + 96 = 143 minutes.
+
+**3.** The lead is wrong. Doubling halves only the parallel part: 24 minutes at 16 workers becomes 12 at 32, the 47 stays, so about 59 minutes, not 48. No number of workers can beat F = 47 minutes. Each doubling gave less (the first saved 24 minutes, the next saves 12).
+
+**4.** (a) Halving F gives 23.5 + 384/16 = 47.5 minutes at 16 workers, no new machines. (b) 32 workers gives 59 minutes and doubles the cost. So shorten the fixed part first; then more workers would pay off again (at 32 workers with F = 23.5 it would be 35.5). To check the model, run a third size, say 32 or 12 workers, and see if the time matches the prediction, and time the stages to find how long the merge really takes. Two measurements always fit a two-parameter model, so they prove nothing about the shape. The model ignores coordination costs and skew that may grow with N, and F may not be only the merge.

@@ -1,0 +1,60 @@
+```python
+import heapq
+import threading
+import time
+
+
+class RateLimiter:
+    def __init__(self, limit, window):
+        self.limit = limit
+        self.window = window
+        self._logs = {}      # client -> list of [ts, cost], oldest first
+        self._last = {}      # client -> largest accepted timestamp
+        self._heap = []      # (newest_ts_at_push, client)
+        self._lock = threading.Lock()
+
+    def __len__(self):
+        with self._lock:
+            return len(self._logs)
+
+    def _live(self, log, t):
+        return [e for e in log if e[0] > t - self.window]
+
+    def allow(self, client_id, cost=1, now=None):
+        with self._lock:
+            raw = time.monotonic() if now is None else now
+            t = raw
+            if client_id in self._last and t < self._last[client_id]:
+                t = self._last[client_id]
+            result = self._decide(client_id, cost, t)
+            self._evict(raw)
+            return result
+
+    def _decide(self, client_id, cost, t):
+        if cost > self.limit:
+            return (False, float("inf"))
+        log = self._live(self._logs.get(client_id, []), t)
+        used = sum(c for _, c in log)
+        if used + cost <= self.limit:
+            log.append((t, cost))
+            self._logs[client_id] = log
+            self._last[client_id] = t
+            heapq.heappush(self._heap, (t, client_id))
+            return (True, 0.0)
+        acc = 0
+        for ts, c in log:
+            acc += c
+            if used - acc + cost <= self.limit:
+                return (False, max(0.0, ts + self.window - t))
+        return (False, float("inf"))
+
+    def _evict(self, raw):
+        while self._heap and self._heap[0][0] <= raw - self.window:
+            ts, cid = heapq.heappop(self._heap)
+            log = self._logs.get(cid)
+            if log is None:
+                continue
+            if not any(e[0] > raw - self.window for e in log):
+                del self._logs[cid]
+                self._last.pop(cid, None)
+```

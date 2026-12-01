@@ -1,0 +1,48 @@
+Install: pyproject.toml with dependencies `Flask`, `adafruit-circuitpython-dht`, and dev dependencies `pytest`, `ruff`
+Test all: `pytest -q`
+Lint: `ruff check .`
+
+### Step 1: Project skeleton
+Files: pyproject.toml, weatherlog/__init__.py, tests/test_version.py
+Do: Dependency file, package `weatherlog`, `__version__ = "0.1.0"`, one test that checks it.
+Done when: `pytest -q tests/test_version.py`
+
+### Step 2: Sensor interface with a stand-in
+Files: weatherlog/sensor.py, tests/test_sensor.py
+Do: `class Sensor` protocol with `read() -> (temp_c, humidity)`; `FakeSensor(values)` for tests that can raise `SensorError`; `DhtSensor` imports the Adafruit library only inside its constructor so the module imports on the build box.
+Done when: `pytest -q tests/test_sensor.py`
+
+### Step 3: CSV line writer
+Files: weatherlog/store.py, tests/test_store.py
+Do: `append_reading(folder, now, temp, hum, error=False)` appends `timestamp,temp_c,humidity,error` to `weather-YYYY-MM-DD.csv` for the date of `now` (local time), creating a header on a new file. Takes `now` as an argument so tests need no clock. A test with a fake clock crossing midnight shows the next reading lands in the next day's file.
+Done when: `pytest -q tests/test_store.py`
+
+### Step 4: Sampling loop with failure handling
+Files: weatherlog/logger.py, tests/test_logger.py
+Do: `sample_once(sensor, folder, now, state)` writes a reading, or on `SensorError` an empty row with `error`; counts consecutive failures and prints a loud console message at 5 in a row. `run(sensor, folder, clock, sleep)` calls it every 60 seconds with injected `clock` and `sleep`.
+Done when: `pytest -q tests/test_logger.py`
+
+### Step 5: Last 24 hours and the chart
+Files: weatherlog/chart.py, tests/test_chart.py
+Do: `last_24h(folder, now)` reads today's and yesterday's CSV; `svg_chart(rows) -> str` makes an inline SVG polyline.
+Done when: `pytest -q tests/test_chart.py`
+
+### Step 6: Web page and download
+Files: weatherlog/web.py, tests/test_web.py
+Do: Flask app: `/` shows the latest reading and the chart and refreshes every 60 seconds; `/today.csv` downloads today's file.
+Done when: `pytest -q tests/test_web.py`
+
+### Step 7: Entry point
+Files: weatherlog/__main__.py, tests/test_main.py
+Do: `python -m weatherlog` starts the logger thread and the web server on port 8080; `--help` prints usage.
+Done when: `pytest -q tests/test_main.py`
+
+### Step 8: Service file
+Files: deploy/weatherlog.service, tests/test_service.py
+Do: A systemd unit that starts `python -m weatherlog` on boot, restarts it on failure and needs no network target; the test reads the file and checks `WantedBy=multi-user.target` and `Restart=`.
+Done when: `pytest -q tests/test_service.py`
+
+### Step 9: Check on the real machine
+Files: README.md
+Do: Copy the check list: 1. Start it, wait 3 minutes, check the CSV has 3 lines. 2. Open the page from my phone. 3. Unplug the sensor for 2 minutes and look at the console and the CSV. 4. Reboot the Pi and confirm it logs again.
+Done when: `python -m weatherlog --help`

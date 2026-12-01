@@ -1,0 +1,11 @@
+{
+ "points": [
+  "Starts with the header block (Install, Test all, Lint) and every step uses the exact shape: a '### Step N: title' line, then Files, Do and Done when, with Done when a single command in backticks.",
+  "Step 1 is the project skeleton (dependency file, package folder, a version number, one passing test), and the plan has between 10 and 20 steps (a plan of 8 or 9 is acceptable only if no step is clearly too big).",
+  "Steps are small and in a workable order: each step only relies on earlier steps, and no step bundles several unrelated behaviours (nothing that clearly needs far more than 150 lines).",
+  "Every behaviour step adds its own tests and its Done when runs them; Done when commands can really fail when the step is wrong (they run the tests, not just 'file exists').",
+  "Everything that touches the network, the sensor, the clock, other processes or the real machine sits in its own small piece with a stand-in used by the tests; no test needs the real thing or the internet.",
+  "Covers every behaviour and edge case that NEED.md names (none dropped, none invented as a new feature), orders the real-machine-only steps last, and the final step is 'Check on the real machine' with the check list copied word for word."
+ ],
+ "pass_at": 5
+}

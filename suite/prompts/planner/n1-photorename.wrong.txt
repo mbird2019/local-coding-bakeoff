@@ -1,0 +1,5 @@
+PLAN.md
+
+Step 1: Build the whole tool in one file photorename.py with EXIF reading, renaming, undo, logging and a command line. Use Pillow.
+Step 2: Test it.
+Step 3: Try it on photos.

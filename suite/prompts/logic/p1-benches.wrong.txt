@@ -1,0 +1,3 @@
+I think it is this one.
+
+FINAL: {"1": ["Joao", "microscope", "resin"], "2": ["Lara", "centrifuge", "basalt"], "3": ["Ines", "autoclave", "lichen"], "4": ["Kenji", "sequencer", "brine"], "5": ["Marek", "spectrometer", "plasma"]}

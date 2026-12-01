@@ -1,0 +1,3 @@
+I think it is this one.
+
+FINAL: {"A": "knave", "B": "knight", "C": "knight", "D": "knave", "E": "knight", "F": "knave", "G": "knave", "H": "knight"}

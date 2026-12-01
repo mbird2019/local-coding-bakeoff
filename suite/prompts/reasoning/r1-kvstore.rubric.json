@@ -1,0 +1,8 @@
+{"points": [
+ "Notices that a majority of 5 is 3, so two slow replicas alone cannot block a quorum commit: the stall needs an extra condition. It says the premise as stated does not hold by itself.",
+ "Names at least one condition under which the stall does occur, such as the leader being one of the two compacting replicas, or a third replica being slow or in the other zone so the quorum needs a slow node, or the leader's own disk/apply path stalling, or write stalls (L0 file build-up) inside RocksDB.",
+ "Gives three mitigations that really fall in the three asked classes (storage tuning such as rate-limited or staggered compaction, subcompactions, separate disks or write-stall settings; leadership handling such as moving or pinning the leader away from compacting nodes, leader transfer before compaction, or staggering compaction by role; client side such as hedged or retried requests with deadlines, or routing to another zone).",
+ "For each of the three mitigations it names a specific failure mode or consistency trade-off, not a generic remark.",
+ "Its trade-offs fit the asymmetric partition (zone A reaches B but not C): for example leadership moving or pinning can place the leader in a zone that cannot reach a quorum, or client hedging can cause duplicate or reordered writes unless requests are idempotent, or staggering reduces the number of healthy replicas just when a partition removes some.",
+ "No technical claim in the answer is clearly wrong (for example it must not claim that hedged writes are safe without idempotency, or that a leader needs every replica to answer), and it stays within about 550 words."
+], "pass_at": 5}

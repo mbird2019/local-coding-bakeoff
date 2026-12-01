@@ -1,0 +1,21 @@
+```python
+class CycleError(ValueError):
+    pass
+
+def topo_layers(deps):
+    nodes = set(deps)
+    for v in deps.values():
+        nodes |= set(v)
+    indeg = {n: len(set(deps.get(n, []))) for n in nodes}
+    layers = []
+    while indeg:
+        ready = sorted(n for n, d in indeg.items() if d == 0)
+        if not ready:
+            raise CycleError("cycle")
+        layers.append(ready)
+        for n in ready:
+            del indeg[n]
+        for n in indeg:
+            indeg[n] -= sum(1 for d in set(deps.get(n, [])) if d in ready)
+    return layers
+```

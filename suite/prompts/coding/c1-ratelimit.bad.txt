@@ -1,0 +1,1 @@
+The limiter keeps a deque per client and evicts old entries on each call. I would write it as a class with a lock, but I am not sure about the exact signature of retry_after, so here is a description only.

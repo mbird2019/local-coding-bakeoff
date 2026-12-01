@@ -1,0 +1,48 @@
+```python
+class CycleError(ValueError):
+    def __init__(self, cycle):
+        super().__init__("cycle: " + " -> ".join(cycle))
+        self.cycle = cycle
+
+
+def topo_layers(deps):
+    graph = {}
+    for k, vs in deps.items():
+        graph.setdefault(k, set()).update(vs)
+        for v in vs:
+            graph.setdefault(v, set())
+    layer = {}
+    remaining = set(graph)
+    k = 0
+    while remaining:
+        ready = sorted(n for n in remaining if all(d in layer for d in graph[n]) and
+                       all(layer[d] < k for d in graph[n]))
+        if not ready:
+            raise CycleError(_find_cycle(graph, remaining))
+        for n in ready:
+            layer[n] = k
+        remaining -= set(ready)
+        k += 1
+    out = [[] for _ in range(k)]
+    for n, i in layer.items():
+        out[i].append(n)
+    return [sorted(x) for x in out]
+
+
+def _find_cycle(graph, remaining):
+    for start in sorted(remaining):
+        path, seen = [], {}
+        n = start
+        while n not in seen:
+            seen[n] = len(path)
+            path.append(n)
+            nxt = sorted(d for d in graph[n] if d in remaining)
+            if not nxt:
+                break
+            n = nxt[0]
+        else:
+            cyc = path[seen[n]:]
+            i = cyc.index(min(cyc))
+            return cyc[i:] + cyc[:i]
+    raise RuntimeError("no cycle found")
+```

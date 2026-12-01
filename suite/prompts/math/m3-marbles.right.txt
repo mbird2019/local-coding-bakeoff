@@ -1,0 +1,3 @@
+Counting carefully and checking a small case, the total is 17.
+
+**FINAL: 17**

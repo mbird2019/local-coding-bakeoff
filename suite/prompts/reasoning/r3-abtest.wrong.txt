@@ -1,0 +1,1 @@
+Overall A converts at 41% and B at 32%, so A is clearly the better page. The numbers by device are just noise since some cells are small. I recommend dropping B and keeping A. The test was run fine since 1000 visitors saw each page.

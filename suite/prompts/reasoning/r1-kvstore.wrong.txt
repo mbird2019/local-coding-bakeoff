@@ -1,0 +1,5 @@
+Raft needs every replica to confirm a write, so if two of the five are busy compacting, the write waits until they finish. That is why the latency spikes every six hours.
+
+Mitigations: 1. Turn off compaction. 2. Use a bigger machine. 3. Retry requests on the client.
+
+Each of these is safe even during a network partition, since Raft guarantees consistency.

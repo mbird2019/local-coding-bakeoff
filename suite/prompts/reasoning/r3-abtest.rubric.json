@@ -1,0 +1,8 @@
+{"points": [
+ "Computes the rates correctly: phone A 10%, phone B 30%, desktop A about 44.4%, desktop B 50%, overall A 41% (410 of 1000) and overall B 32% (320 of 1000).",
+ "Identifies that B beats A in both device groups while A wins overall, and names this as Simpson's paradox (or describes the same effect: a confounding mix of devices).",
+ "Explains the cause: the two variants got very different device mixes (A about 90% desktop, B about 90% phone) and phone converts worse than desktop in general, so the totals compare different audiences.",
+ "Points out that the assignment does not look random: with a proper randomised split both variants would see about the same device mix. Says to check the assignment or traffic-allocation logic (a sample-ratio or bucketing bug, or targeting rules) first.",
+ "Does not conclude from the pooled totals; recommends comparing within device groups or with standardised weights, and gives a fairer number (for example weighting phone and desktop equally gives A about 27% and B about 40%, or using the same device mix for both).",
+ "Recommends a sensible action: fix the allocation and rerun or at least keep B alive pending a clean test, mentions the small sample in some cells (100 visitors) or significance as a caution, and has no calculation error."
+], "pass_at": 5}

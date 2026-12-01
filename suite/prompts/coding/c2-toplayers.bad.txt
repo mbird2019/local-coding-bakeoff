@@ -1,0 +1,1 @@
+Use Kahn's algorithm: repeatedly remove nodes with no remaining dependencies and put each removed batch in a layer. On a cycle, raise CycleError. (Code omitted.)

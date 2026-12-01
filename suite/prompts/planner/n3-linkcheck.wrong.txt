@@ -1,0 +1,5 @@
+PLAN.md
+
+Step 1: Build the whole tool in one file linkcheck.py with link finding, HTTP checks, report and a command line. Use httpx.
+Step 2: Test it.
+Step 3: Try it on a README.

@@ -1,0 +1,4 @@
+# Renders model-written SVG for the suite's checker. No network at run time (docker run --network none).
+FROM python:3.13-slim
+RUN apt-get update && apt-get install -y --no-install-recommends librsvg2-bin fonts-dejavu-core \
+    && rm -rf /var/lib/apt/lists/*

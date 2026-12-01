@@ -1,0 +1,11 @@
+**1. The stall.** With 5 replicas a majority is 3, so two compacting replicas should not block a commit by themselves: the other three can ack. The premise only holds when something else makes the quorum depend on a slow node. Three realistic ways: (a) the leader is one of the two compacting nodes, so every write passes through its stalled WAL/apply path; (b) one of the three healthy replicas is also slow or sits across a zone (12 ms RTT each way adds to every ack), so the third ack waits for a compacting node; (c) inside RocksDB, a build-up of L0 files triggers a write stall that blocks the node's own writes, which is what makes it slow in the first place. With the 2-2-1 layout, a quorum of 3 must include a node from at least two zones, so a slow node in the wrong zone matters more than it looks.
+
+**2. Mitigations.**
+- Storage: rate-limit and stagger compaction (compaction rate limiter, more subcompactions, a separate disk for the WAL, a larger L0 stop trigger) so it never runs on two nodes at once.
+- Leadership: before a scheduled compaction on the leader, transfer leadership to a replica that is not compacting, and pin the leader to the zone holding the majority of healthy nodes.
+- Client: hedge the slow write with a retry to another endpoint after a short deadline (for example p95 plus a margin), using idempotency keys.
+
+**3. Trade-offs under an asymmetric partition (A reaches B, neither reaches C, clients reach all).**
+- Staggering compaction means fewer healthy nodes are fully fast at a time; if a partition removes zone C's replica while one other node compacts, the remaining quorum needs the compacting node and tail latency returns.
+- Leader transfer or pinning can land the leader on a node that cannot reach a quorum (for example in C), so the cluster loses availability until a new election; frequent transfers also cost election churn.
+- Hedged writes can reach two different leaders or be applied twice, so without idempotency keys you risk duplicates or reordering; during the partition hedging doubles load on the healthy side.

@@ -1,0 +1,43 @@
+Install: pyproject.toml with dependencies `Pillow`, and dev dependencies `pytest`, `ruff`
+Test all: `pytest -q`
+Lint: `ruff check .`
+
+### Step 1: Project skeleton
+Files: pyproject.toml, photorename/__init__.py, tests/test_version.py
+Do: Create the dependency file, the package `photorename` with `__version__ = "0.1.0"` and one test that checks the version string.
+Done when: `pytest -q tests/test_version.py`
+
+### Step 2: Name format and collisions
+Files: photorename/names.py, tests/test_names.py
+Do: `new_name(taken: datetime, original: str) -> str` returns `YYYY-MM-DD_HHMMSS_<original>`; `is_new_format(name) -> bool`; `dedupe(name, existing: set[str]) -> str` adds `-2`, `-3` before the extension.
+Done when: `pytest -q tests/test_names.py`
+
+### Step 3: Read the date
+Files: photorename/exif.py, tests/test_exif.py
+Do: `taken_at(path) -> (datetime, source)` with source "exif" or "mtime"; uses Pillow, falls back to the file's modified time when DateTimeOriginal is missing. The tests create tiny JPEGs with and without EXIF in a tmp folder.
+Done when: `pytest -q tests/test_exif.py`
+
+### Step 4: Plan the renames
+Files: photorename/plan.py, tests/test_plan.py
+Do: `make_plan(folder) -> list[Move]` for JPEG files in the folder only (not subfolders, other files ignored), skipping files already in the new format, applying dedupe, and marking moves whose date came from mtime with a warning flag.
+Done when: `pytest -q tests/test_plan.py`
+
+### Step 5: Dry run output
+Files: photorename/cli.py, photorename/__main__.py, tests/test_cli_dry.py
+Do: `python -m photorename FOLDER` prints `old -> new` per move and a warning line for mtime files; changes nothing. Exit 2 and a usage message when the folder does not exist.
+Done when: `pytest -q tests/test_cli_dry.py`
+
+### Step 6: Apply and the log
+Files: photorename/apply.py, photorename/cli.py, tests/test_apply.py
+Do: `--apply` renames the files and writes `rename-log.tsv` (old name, new name) in the folder.
+Done when: `pytest -q tests/test_apply.py`
+
+### Step 7: Undo
+Files: photorename/undo.py, photorename/cli.py, tests/test_undo.py
+Do: `--undo` reads `rename-log.tsv` and restores the old names; refuses with a message and exit code 1, changing nothing, when any needed file is missing.
+Done when: `pytest -q tests/test_undo.py`
+
+### Step 8: Check on the real machine
+Files: README.md
+Do: Copy the check list: 1. Copy a folder of 20 real photos, run the tool without options and read the output. 2. Run with `--apply`, open two files in an image viewer. 3. Run `--undo` and confirm the original names are back.
+Done when: `python -m photorename --help`

@@ -1,0 +1,8 @@
+{"points": [
+ "Gets F = 47 minutes and W = 384 worker-minutes (from 95 = F + W/8 and 71 = F + W/16, so W/16 = 24).",
+ "Predicts about 59 minutes at 32 workers (47 + 12) and about 143 minutes at 4 workers (47 + 96).",
+ "Says the operations lead is wrong: the model gives 59 minutes, not 48, and the time can never go below F = 47 minutes however many workers are added.",
+ "Compares the two options with numbers: halving the fixed part (if F is the merge step and it is halved, F becomes about 23.5, so 16 workers would take about 47.5 minutes, better than 59 at 32 workers) versus doubling the workers (59 minutes). Concludes that shortening the fixed part is the better first move (or clearly justifies another order with numbers).",
+ "Proposes a measurement that tests the model, such as running a third worker count (for example 4, 12 or 32) and checking the prediction, or timing the stages separately to see how long the merge step really is, or noting that two points always fit two parameters so a third point is needed.",
+ "States an assumption or limit of the model (costs may also rise with N such as coordination or skew, F may not be only the merge step) and stays within about 450 words with no arithmetic error."
+], "pass_at": 5}

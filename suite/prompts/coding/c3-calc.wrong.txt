@@ -1,0 +1,6 @@
+```python
+from fractions import Fraction
+
+def evaluate(expr):
+    return Fraction(eval(expr.replace("^", "**")))
+```

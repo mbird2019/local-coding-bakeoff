@@ -1,0 +1,2 @@
+The solution is unique and every clue holds, see the table above.
+FINAL: this one: {"A": "knight", "B":

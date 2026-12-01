@@ -1,0 +1,1 @@
+Each doubling of workers cuts the time, so 95 to 71 is a factor of 0.75. Doing that again gives 71 * 0.75 = 53 minutes at 32 workers, close to the lead's 48, so the lead is basically right. With 4 workers it would be 95 / 0.75 = 127 minutes. I would just buy more machines; they are cheap.

@@ -1,0 +1,5 @@
+PLAN.md
+
+Step 1: Build the whole tool in one file weatherlog.py with sensor reading, CSV, web page and a command line. Use Flask.
+Step 2: Test it.
+Step 3: Try it on the Pi.
