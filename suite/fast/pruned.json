@@ -1,0 +1,307 @@
+{
+ "effort": "medium",
+ "effort_totals": {
+  "low": {
+   "passes": 76,
+   "minutes": 397.2
+  },
+  "medium": {
+   "passes": 79,
+   "minutes": 401.3
+  }
+ },
+ "models": [
+  "qwen38",
+  "qwenpi",
+  "swift15-mtp",
+  "swift15-oc-lora",
+  "thinkcap38"
+ ],
+ "run_order": [
+  "r1-kvstore",
+  "n2-weatherlog",
+  "p3-grid",
+  "n3-linkcheck",
+  "m1-strings",
+  "c1-ratelimit",
+  "s3-lighthouse",
+  "m3-marbles"
+ ],
+ "kept": [
+  {
+   "prompt": "r1-kvstore",
+   "category": "reasoning",
+   "outcomes": {
+    "qwen38": 0,
+    "qwenpi": 1,
+    "swift15-mtp": 0,
+    "swift15-oc-lora": 1,
+    "thinkcap38": 0
+   },
+   "passes": 2,
+   "of": 5,
+   "model_minutes": 24.6,
+   "why": "discriminates: 2 of 5 models pass at medium"
+  },
+  {
+   "prompt": "n2-weatherlog",
+   "category": "planner",
+   "outcomes": {
+    "qwen38": 0,
+    "qwenpi": 0,
+    "swift15-mtp": 1,
+    "swift15-oc-lora": 1,
+    "thinkcap38": 0
+   },
+   "passes": 2,
+   "of": 5,
+   "model_minutes": 25.8,
+   "why": "discriminates: 2 of 5 models pass at medium"
+  },
+  {
+   "prompt": "p3-grid",
+   "category": "logic",
+   "outcomes": {
+    "qwen38": 1,
+    "qwenpi": 0,
+    "swift15-mtp": 1,
+    "swift15-oc-lora": 1,
+    "thinkcap38": 0
+   },
+   "passes": 3,
+   "of": 5,
+   "model_minutes": 35.4,
+   "why": "discriminates: 3 of 5 models pass at medium"
+  },
+  {
+   "prompt": "n3-linkcheck",
+   "category": "planner",
+   "outcomes": {
+    "qwen38": 0,
+    "qwenpi": 1,
+    "swift15-mtp": 1,
+    "swift15-oc-lora": 1,
+    "thinkcap38": 1
+   },
+   "passes": 4,
+   "of": 5,
+   "model_minutes": 19.5,
+   "why": "discriminates: 4 of 5 models pass at medium"
+  },
+  {
+   "prompt": "m1-strings",
+   "category": "math",
+   "outcomes": {
+    "qwen38": 1,
+    "qwenpi": 1,
+    "swift15-mtp": 1,
+    "swift15-oc-lora": 0,
+    "thinkcap38": 1
+   },
+   "passes": 4,
+   "of": 5,
+   "model_minutes": 35.5,
+   "why": "discriminates: 4 of 5 models pass at medium"
+  },
+  {
+   "prompt": "c1-ratelimit",
+   "category": "coding",
+   "outcomes": {
+    "qwen38": 1,
+    "qwenpi": 1,
+    "swift15-mtp": 1,
+    "swift15-oc-lora": 1,
+    "thinkcap38": 0
+   },
+   "passes": 4,
+   "of": 5,
+   "model_minutes": 40.5,
+   "why": "discriminates: 4 of 5 models pass at medium"
+  }
+ ],
+ "canaries": [
+  {
+   "prompt": "s3-lighthouse",
+   "category": "svg",
+   "outcomes": {
+    "qwen38": 1,
+    "qwenpi": 1,
+    "swift15-mtp": 1,
+    "swift15-oc-lora": 1,
+    "thinkcap38": 1
+   },
+   "passes": 5,
+   "of": 5,
+   "model_minutes": 11.0,
+   "why": "all 5 models pass at medium: ranks nothing; KEPT as canary (cheapest all-pass of its category, which has no discriminating prompt)"
+  },
+  {
+   "prompt": "m3-marbles",
+   "category": "math",
+   "outcomes": {
+    "qwen38": 1,
+    "qwenpi": 1,
+    "swift15-mtp": 1,
+    "swift15-oc-lora": 1,
+    "thinkcap38": 1
+   },
+   "passes": 5,
+   "of": 5,
+   "model_minutes": 5.4,
+   "why": "all 5 models pass at medium: ranks nothing; KEPT as canary (cheapest all-pass overall)"
+  }
+ ],
+ "dropped": [
+  {
+   "prompt": "r2-scaling",
+   "category": "reasoning",
+   "outcomes": {
+    "qwen38": 1,
+    "qwenpi": 1,
+    "swift15-mtp": 1,
+    "swift15-oc-lora": 1,
+    "thinkcap38": 1
+   },
+   "passes": 5,
+   "of": 5,
+   "model_minutes": 5.8,
+   "why": "all 5 models pass at medium: ranks nothing"
+  },
+  {
+   "prompt": "r3-abtest",
+   "category": "reasoning",
+   "outcomes": {
+    "qwen38": 1,
+    "qwenpi": 1,
+    "swift15-mtp": 1,
+    "swift15-oc-lora": 1,
+    "thinkcap38": 1
+   },
+   "passes": 5,
+   "of": 5,
+   "model_minutes": 6.7,
+   "why": "all 5 models pass at medium: ranks nothing"
+  },
+  {
+   "prompt": "c2-toplayers",
+   "category": "coding",
+   "outcomes": {
+    "qwen38": 1,
+    "qwenpi": 1,
+    "swift15-mtp": 1,
+    "swift15-oc-lora": 1,
+    "thinkcap38": 1
+   },
+   "passes": 5,
+   "of": 5,
+   "model_minutes": 25.2,
+   "why": "all 5 models pass at medium: ranks nothing"
+  },
+  {
+   "prompt": "c3-calc",
+   "category": "coding",
+   "outcomes": {
+    "qwen38": 1,
+    "qwenpi": 1,
+    "swift15-mtp": 1,
+    "swift15-oc-lora": 1,
+    "thinkcap38": 1
+   },
+   "passes": 5,
+   "of": 5,
+   "model_minutes": 27.9,
+   "why": "all 5 models pass at medium: ranks nothing"
+  },
+  {
+   "prompt": "p1-benches",
+   "category": "logic",
+   "outcomes": {
+    "qwen38": 1,
+    "qwenpi": 1,
+    "swift15-mtp": 1,
+    "swift15-oc-lora": 1,
+    "thinkcap38": 1
+   },
+   "passes": 5,
+   "of": 5,
+   "model_minutes": 15.3,
+   "why": "all 5 models pass at medium: ranks nothing"
+  },
+  {
+   "prompt": "p2-knights",
+   "category": "logic",
+   "outcomes": {
+    "qwen38": 1,
+    "qwenpi": 1,
+    "swift15-mtp": 1,
+    "swift15-oc-lora": 1,
+    "thinkcap38": 1
+   },
+   "passes": 5,
+   "of": 5,
+   "model_minutes": 8.9,
+   "why": "all 5 models pass at medium: ranks nothing"
+  },
+  {
+   "prompt": "m2-frog",
+   "category": "math",
+   "outcomes": {
+    "qwen38": 1,
+    "qwenpi": 1,
+    "swift15-mtp": 1,
+    "swift15-oc-lora": 1,
+    "thinkcap38": 1
+   },
+   "passes": 5,
+   "of": 5,
+   "model_minutes": 33.2,
+   "why": "all 5 models pass at medium: ranks nothing"
+  },
+  {
+   "prompt": "s1-escapement",
+   "category": "svg",
+   "outcomes": {
+    "qwen38": 1,
+    "qwenpi": 1,
+    "swift15-mtp": 1,
+    "swift15-oc-lora": 1,
+    "thinkcap38": 1
+   },
+   "passes": 5,
+   "of": 5,
+   "model_minutes": 30.7,
+   "why": "all 5 models pass at medium: ranks nothing"
+  },
+  {
+   "prompt": "s2-drivetrain",
+   "category": "svg",
+   "outcomes": {
+    "qwen38": 1,
+    "qwenpi": 1,
+    "swift15-mtp": 1,
+    "swift15-oc-lora": 1,
+    "thinkcap38": 1
+   },
+   "passes": 5,
+   "of": 5,
+   "model_minutes": 24.1,
+   "why": "all 5 models pass at medium: ranks nothing"
+  },
+  {
+   "prompt": "n1-photorename",
+   "category": "planner",
+   "outcomes": {
+    "qwen38": 1,
+    "qwenpi": 1,
+    "swift15-mtp": 1,
+    "swift15-oc-lora": 1,
+    "thinkcap38": 1
+   },
+   "passes": 5,
+   "of": 5,
+   "model_minutes": 25.7,
+   "why": "all 5 models pass at medium: ranks nothing"
+  }
+ ],
+ "source": "2026-12-01.tsv"
+}
