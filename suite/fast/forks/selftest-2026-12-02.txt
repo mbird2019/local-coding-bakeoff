@@ -1,0 +1,11 @@
+forks 36: real next action passes 36/36; synthetic bad actions rejected 282/282
+  bad_json                 rejected 36/36
+  chat_reply               rejected 36/36
+  edit_text_not_in_file    rejected 3/3
+  empty                    rejected 36/36
+  hallucinated_path        rejected 36/36
+  ignores_error            rejected 9/9
+  missing_param            rejected 36/36
+  repeat_failed            rejected 24/24
+  repeat_previous          rejected 30/30
+  unknown_tool             rejected 36/36
