@@ -1,0 +1,2 @@
+model	setting	prompt	category	status	pass	think_tok	answer_tok	secs	tok_per_s	budget_hit	why
+swift15-oc-lora	medium	r1-kvstore	reasoning	done		3119	1086	425.9	9.9	0	rubric: graded later

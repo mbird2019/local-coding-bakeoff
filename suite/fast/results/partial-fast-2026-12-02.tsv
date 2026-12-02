@@ -1,0 +1,4 @@
+model	setting	prompt	category	status	pass	think_tok	answer_tok	secs	tok_per_s	budget_hit	why
+swift15-mtp	medium	r1-kvstore	reasoning	done		4158	801	235.9	21.0	0	rubric: graded later
+swift15-mtp	medium	n2-weatherlog	planner	done		1751	3816	246.9	22.5	0	rubric: graded later
+swift15-mtp	medium	p3-grid	logic	done	0	8201	53	389.1	21.2	1	differs from the unique solution
