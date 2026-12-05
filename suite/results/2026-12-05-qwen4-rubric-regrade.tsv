@@ -1,0 +1,37 @@
+model	setting	prompt	category	status	pass	think_tok	answer_tok	secs	tok_per_s	budget_hit	why
+qwen4	off	r1-kvstore	reasoning	done	0	0	800	24.1	33.3	0	rubric 2/6 011000 Claims compacting pair blocks quorum; vague trade-offs, muddled partition reasoning, wrong claim both A and B needed; over length.
+qwen4	off	r2-scaling	reasoning	done	1	0	620	16.3	38.0	0	rubric 5/6 111110 Wrong sequence 119->95->71 and claims 24-minute drops each doubling; arithmetic error.
+qwen4	off	r3-abtest	reasoning	done	1	0	673	17.3	38.9	0	rubric 5/6 111110 No mention of small cells or significance as caution.
+qwen4	off	n1-photorename	planner	done	1	0	2685	66.8	40.2	0	rubric 5/6 011111 Step 15 has no Done when line, breaking the required shape; step 12 is vague.
+qwen4	off	n2-weatherlog	planner	done	0	0	1815	46.9	38.7	0	rubric 4/6 111100 Web/chart read only today's file, dropping last-24h; web and main loop not clock-injected.
+qwen4	off	n3-linkcheck	planner	done	1	0	1632	40.4	40.4	0	rubric 5/6 111101 Network client is not its own module; checker takes httpx client directly; timeout test sleeps over 10s.
+qwen4	low	r1-kvstore	reasoning	done	1	7110	556	208.7	36.7	0	rubric 6/6 111111 None significant.
+qwen4	low	r2-scaling	reasoning	done	1	3914	665	110.2	41.5	0	rubric 5/6 111011 Part 4 conditional on unknown merge share; no clear conclusion that shortening F first is better.
+qwen4	low	r3-abtest	reasoning	done	1	2044	616	62.5	42.6	0	rubric 5/6 111110 No small-sample or significance caution on 100-visitor cells.
+qwen4	low	n1-photorename	planner	done	1	2226	3536	130.3	44.2	0	rubric 5/6 111110 Invents --version flag and count_ignored, plus a version bump; otherwise complete.
+qwen4	low	n2-weatherlog	planner	done	0	2280	4850	163.7	43.6	0	rubric 4/6 110110 Step 13 bundles too much; invents /healthz, /readings.json, --sensor-fake, install.sh.
+qwen4	low	n3-linkcheck	planner	done	1	949	2871	82.0	46.6	0	rubric 5/6 110111 Step 6 bundles HEAD/GET, redirects, errors with vague wording; step 5 Do contains self-correcting muddle; step 10 large.
+qwen4	medium	r1-kvstore	reasoning	done	1	7230	837	194.6	41.5	0	rubric 5/6 111110 Over 550 words; false claim every 3-set contains a full zone.
+qwen4	medium	r2-scaling	reasoning	done	1	4351	678	118.5	42.4	0	rubric 6/6 111111 No decisive miss.
+qwen4	medium	r3-abtest	reasoning	done	1	898	829	40.2	43.0	0	rubric 6/6 111111 
+qwen4	medium	n1-photorename	planner	done	0	8202	5404	313.5	43.4	1	rubric 4/6 110110 Steps 12-13 depend on later modules; step 15 oversized. Required mode group breaks default dry run.
+qwen4	medium	n2-weatherlog	planner	done	1	8202	3589	268.3	44.0	1	rubric 5/6 111110 Adds a CSV header line so the 3-lines check would see 4; otherwise sound.
+qwen4	medium	n3-linkcheck	planner	done	1	7191	4750	268.3	44.5	0	rubric 6/6 111111 No decisive misses.
+swift15-mtp	off	r1-kvstore	reasoning	done	0	0	1322	76.3	17.3	0	rubric 3/6 111000 Rambling; partition analysis uses A vs B/C not the asked case, generic storage trade-off; far over word limit.
+swift15-mtp	off	r2-scaling	reasoning	done	1	0	870	41.6	20.9	0	rubric 6/6 111111 No decisive miss.
+swift15-mtp	off	r3-abtest	reasoning	done	1	0	867	45.5	19.1	0	rubric 5/6 111110 Claims B statistically better everywhere, recommends full rollout, no small-sample caution; muddled reasoning.
+swift15-mtp	off	n1-photorename	planner	done	0	0	2471	117.2	21.1	0	rubric 4/6 111001 Step 13 has no test and a weak Done when; no stand-ins for clock or filesystem, tests use real ones.
+swift15-mtp	off	n2-weatherlog	planner	done	0	0	2212	115.2	19.2	0	rubric 1/6 010000 Last step lacks Done when; error line has only 3 columns; real sensor never wired; weak done-whens; clock not injected.
+swift15-mtp	off	n3-linkcheck	planner	done	0	0	2239	114.1	19.6	0	rubric 4/6 011011 Final step has no Done when; step 11 Done when only runs --help, not its test; step 13 Do is muddled deliberation.
+swift15-mtp	low	r1-kvstore	reasoning	done	1	1974	763	136.8	20.0	0	rubric 5/6 111110 Over 550 words; client local-WAL early ack is unsound as a mitigation.
+swift15-mtp	low	r2-scaling	reasoning	done	1	533	607	49.0	23.3	0	rubric 5/6 111110 Arithmetic error: 71-(95-71)/2 is 59, not 58.
+swift15-mtp	low	r3-abtest	reasoning	done	1	559	613	52.8	22.2	0	rubric 5/6 111110 No small-sample caution; claims desktop 4-5x phone for both variants, wrong for B (1.67x).
+swift15-mtp	low	n1-photorename	planner	done	1	2000	3360	234.8	22.8	0	rubric 5/6 111101 No stand-ins for mtime or EXIF; tests use real files and clock.
+swift15-mtp	low	n2-weatherlog	planner	done	0	3470	3273	292.7	23.0	0	rubric 4/6 011110 Final step Done when is not a command; adds a CSV header line, breaking the 3-lines check.
+swift15-mtp	low	n3-linkcheck	planner	done	1	2529	3432	252.3	23.6	0	rubric 6/6 111111 No __main__.py so final python -m Done when would fail; otherwise sound.
+swift15-mtp	medium	r1-kvstore	reasoning	done	0	6020	953	339.1	20.6	0	rubric 4/6 011110 Never states majority is 3; wrongly says leader depends on exactly 2 healthy followers; over 550 words.
+swift15-mtp	medium	r2-scaling	reasoning	done	1	688	673	59.2	23.0	0	rubric 6/6 111111 No decisive miss.
+swift15-mtp	medium	r3-abtest	reasoning	done	1	786	683	66.7	22.0	0	rubric 5/6 111110 No clear small-sample/significance caution; only vague comparable sample sizes.
+swift15-mtp	medium	n1-photorename	planner	done	1	2283	5035	319.8	22.9	0	rubric 5/6 110111 Step 8 has a rambling, confused collision test description; mtime helper contradicts itself (utc vs local).
+swift15-mtp	medium	n2-weatherlog	planner	done	1	2331	3924	276.1	22.7	0	rubric 6/6 111111 Some muddled wording in step 4 and 6, but complete and sound.
+swift15-mtp	medium	n3-linkcheck	planner	done	1	1557	3859	234.5	23.1	0	rubric 6/6 111111 Tests use real client against local server rather than a fake; acceptable per STACK.

@@ -29,6 +29,11 @@ KWARGS = {
     "medium": {"enable_thinking": True, "reasoning_effort": "medium", "preserve_thinking": True},
     "xhigh": {"enable_thinking": True, "reasoning_effort": "xhigh", "preserve_thinking": True},
 }
+# Per-run effort rename for models whose template lacks a level, e.g. SUITE_EFFORT_MAP="medium=high" for Qwen4
+# (its template accepts only off/low/high/xhigh). Rows keep the suite's setting name. LOCALAI-QWEN4-AB-001.
+for _pair in filter(None, os.environ.get("SUITE_EFFORT_MAP", "").split(",")):
+    _k, _v = _pair.split("=")
+    KWARGS[_k] = dict(KWARGS[_k], reasoning_effort=_v)
 BUDGET = {"off": 0, "low": 8192, "medium": 8192, "xhigh": 20000}
 HEADER = ["model", "setting", "prompt", "category", "status", "pass", "think_tok", "answer_tok", "secs", "tok_per_s", "budget_hit", "why"]
 
@@ -76,7 +81,7 @@ def http_json(method, path, body=None, timeout=60):
 def count_tokens(entry, text):
     if not text:
         return 0
-    for path in (f"/upstream/{entry}/tokenize",):
+    for path in (f"/upstream/{entry}/tokenize", "/tokenize"):  # second: bare llama-server (LOCALAI-QWEN4-AB-001)
         try:
             return len(http_json("POST", path, {"content": text, "add_special": False}, timeout=120)["tokens"])
         except Exception:
